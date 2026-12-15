@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="CardCollectorApp.CollectionPage"
+    x:Name="ThisPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="My Collection">
+
+    <Grid RowDefinitions="Auto,Auto,Auto,*" Padding="12" RowSpacing="10">
+
+        <!-- Top bar: card count + logout + mode button -->
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10">
+            <Label
+                Grid.Column="0"
+                Text="{Binding CardCountText}"
+                FontSize="16"
+                FontAttributes="Bold"
+                VerticalOptions="Center" />
+
+            <Button
+                Grid.Column="1"
+                Text="Logout"
+                Command="{Binding LogoutCommand}" />
+
+            <Button
+                Grid.Column="2"
+                Text="{Binding ModeButtonText}"
+                Command="{Binding ToggleModeCommand}" />
+        </Grid>
+
+        <!-- SearchBar bound to SearchText and SearchPlaceholder -->
+        <SearchBar
+            Grid.Row="1"
+            Placeholder="{Binding SearchPlaceholder}"
+            Text="{Binding SearchText}" />
+
+        <!-- Error message bound to ErrorMessage and HasError -->
+        <Label
+            Grid.Row="2"
+            Text="{Binding ErrorMessage}"
+            IsVisible="{Binding HasError}"
+            TextColor="Red"
+            FontSize="13" />
+
+        <!-- 4-column grid of cards -->
+        <CollectionView
+            Grid.Row="3"
+            ItemsSource="{Binding DisplayedItems}">
+            <CollectionView.ItemsLayout>
+                <GridItemsLayout Orientation="Vertical" Span="4" HorizontalItemSpacing="8" VerticalItemSpacing="12" />
+            </CollectionView.ItemsLayout>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <VerticalStackLayout Spacing="5" VerticalOptions="Start">
+
+                        <Border
+                            StrokeShape="RoundRectangle 12"
+                            StrokeThickness="0"
+                            Padding="0"
+                            HorizontalOptions="Center"
+                            HeightRequest="220">
+                            <Image
+                                Source="{Binding CurrentImage}"
+                                Aspect="AspectFit" />
+                        </Border>
+
+                        <Label
+                            Text="{Binding Card.Name}"
+                            FontSize="12"
+                            LineBreakMode="TailTruncation"
+                            HorizontalTextAlignment="Center" />
+
+                        <HorizontalStackLayout
+                            IsVisible="{Binding ShowQuantityControls}"
+                            HorizontalOptions="Center"
+                            Spacing="8">
+                            <Button
+                                Text="-"
+                                Command="{Binding Source={x:Reference ThisPage}, Path=BindingContext.DecrementQuantityCommand}"
+                                CommandParameter="{Binding .}"
+                                FontSize="13"
+                                WidthRequest="36"
+                                HeightRequest="32"
+                                Padding="0" />
+
+                            <Label
+                                Text="{Binding Quantity, StringFormat='Qty: {0}'}"
+                                FontSize="12"
+                                VerticalOptions="Center" />
+
+                            <Button
+                                Text="+"
+                                Command="{Binding Source={x:Reference ThisPage}, Path=BindingContext.IncrementQuantityCommand}"
+                                CommandParameter="{Binding .}"
+                                FontSize="13"
+                                WidthRequest="36"
+                                HeightRequest="32"
+                                Padding="0" />
+                        </HorizontalStackLayout>
+
+                        <Button
+                            Text="{Binding FlipButtonText}"
+                            Command="{Binding Source={x:Reference ThisPage}, Path=BindingContext.FlipCardCommand}"
+                            CommandParameter="{Binding .}"
+                            FontSize="11"
+                            HeightRequest="34"
+                            Padding="5"
+                            Opacity="0"
+                            IsEnabled="{Binding HasBackSide}">
+                            <Button.Triggers>
+                                <DataTrigger TargetType="Button" Binding="{Binding HasBackSide}" Value="True">
+                                    <Setter Property="Opacity" Value="1" />
+                                </DataTrigger>
+                            </Button.Triggers>
+                        </Button>
+
+                        <Button
+                            Text="{Binding AddButtonText}"
+                            IsVisible="{Binding ShowAddButton}"
+                            Command="{Binding Source={x:Reference ThisPage}, Path=BindingContext.AddCardCommand}"
+                            CommandParameter="{Binding .}" />
+
+                    </VerticalStackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </Grid>
+</ContentPage>

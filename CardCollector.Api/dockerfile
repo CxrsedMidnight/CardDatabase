@@ -1,0 +1,6 @@
+FROM mcr.microsoft.com/dotnet/sdk:10.0
+WORKDIR /CardCollector.Api
+COPY . .
+RUN dotnet build
+ENV ASPNETCORE_URLS=http://+:5196
+ENTRYPOINT ["dotnet", "run", "--urls", "http://+:5196"]

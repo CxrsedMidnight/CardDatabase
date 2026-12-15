@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="CardCollectorApp.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:CardCollectorApp"
+    Shell.FlyoutBehavior="Disabled">
+
+    <TabBar>
+        <ShellContent Title="Search"
+                      ContentTemplate="{DataTemplate local:SearchPage}"
+                      Route="SearchPage" />
+        <ShellContent Title="Collection"
+                      ContentTemplate="{DataTemplate local:CollectionPage}"
+                      Route="CollectionPage" />
+        <ShellContent Title="Decks"
+                      ContentTemplate="{DataTemplate local:DeckPage}"
+                      Route="DeckPage" />
+        <ShellContent Title="Tracker"
+                      ContentTemplate="{DataTemplate local:TrackerPage}"
+                      Route="TrackerPage" />
+    </TabBar>
+
+</Shell>

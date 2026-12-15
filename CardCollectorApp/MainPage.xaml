@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CardCollectorApp.MainPage">
+	<ContentPage.MenuBarItems>
+        <MenuBarItem Text="File">
+            <MenuFlyoutItem Text="Open" Clicked="MenuFlyoutItem_Clicked" />
+            <MenuFlyoutItem Text="Save" />
+            <MenuFlyoutItem Text="Exit" />
+        </MenuBarItem>
+        <MenuBarItem Text="Edit">
+            <MenuFlyoutSubItem Text="Rotate">
+            </MenuFlyoutSubItem>
+            <MenuFlyoutItem Text="Zoom" Clicked="MenuFlyoutItem_Clicked_5" />
+            <MenuFlyoutItem Text="Reset" Clicked="MenuFlyoutItem_Clicked_6" />
+        </MenuBarItem>
+    </ContentPage.MenuBarItems>
+</ContentPage>
