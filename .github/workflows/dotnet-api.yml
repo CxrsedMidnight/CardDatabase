@@ -27,3 +27,6 @@ jobs:
 
       - name: Test API
         run: dotnet test CardCollector.Api.Tests/CardCollector.Api.Tests.csproj --no-build --configuration Release
+      
+      - name: Run tests
+        run: dotnet test --no-build
