@@ -5,11 +5,13 @@ public class CardService : ICardService
 {
     private readonly AppDbContext _context;
     private readonly IScryfallService _scryfallClient;
+    private readonly IFileLogger _logger;
 
-    public CardService(AppDbContext context, IScryfallService scryfallClient)
+    public CardService(AppDbContext context, IScryfallService scryfallClient, IFileLogger logger)
     {
         _context = context;
         _scryfallClient = scryfallClient;
+        _logger = logger;
     }
 
     public async Task<List<Card>> GetAllCards()
@@ -51,9 +53,10 @@ public class CardService : ICardService
                 }
             }
         }
-        catch (HttpRequestException)
+        catch (HttpRequestException ex)
         {
-            //Scryfall is unreachable: fall back to whatever we already have
+            await _logger.LogErrorAsync("Scryfall could not find a result", ex);
+            throw;
         }
 
         //Step 5: Return everything we have for this name, old and new

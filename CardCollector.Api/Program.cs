@@ -7,10 +7,13 @@ using CardCollector.Api;
 
 var builder = WebApplication.CreateBuilder(args);
 
+var logsDirectory = Path.Combine(builder.Environment.ContentRootPath, "Logs");
+
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
 
 var serverVersion = new MySqlServerVersion(new Version(8, 4, 0));
 
+builder.Services.AddSingleton<IFileLogger>(_ => new FileLogger(logsDirectory));
 builder.Services.AddDbContext<AppDbContext>(options =>
 {
     options.UseMySql(connectionString, serverVersion);
@@ -39,7 +42,6 @@ builder.Services
     });
 
 builder.Services.AddAuthorization();
-
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 builder.Services.AddScoped<ICardService, CardService>();

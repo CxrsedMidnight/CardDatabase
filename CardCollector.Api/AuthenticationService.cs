@@ -6,7 +6,7 @@ using System.Text;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.IdentityModel.Tokens;
 
-public class AuthenticationService(UserManager<IdentityUser> userManager, IConfiguration config) : IAuthenticationService
+public class AuthenticationService(UserManager<IdentityUser> userManager, IConfiguration config, IFileLogger logger) : IAuthenticationService
 {
     public async Task<AuthResult> RegisterAsync(AuthRequest request)
     {
@@ -27,10 +27,12 @@ public class AuthenticationService(UserManager<IdentityUser> userManager, IConfi
         var result = await userManager.CreateAsync(user, password);
         if (!result.Succeeded)
         {
+            await logger.LogWarningAsync($"The username '{username}' could not register.");
             return new AuthResult(false, Errors: result.Errors.Select(e => e.Description));
         }
 
         string token = GenerateToken(user);
+        await logger.LogInfoAsync($"The username '{username}' has been registered and a token has been create");
         return new AuthResult(true, Response: new AuthResponse(user.Id, user.UserName ?? username, token));
     }
 
@@ -50,16 +52,19 @@ public class AuthenticationService(UserManager<IdentityUser> userManager, IConfi
 
         if (user is null)
         {
+            await logger.LogWarningAsync("Unknown user tried to login but failed");
             return new AuthResult(false);
         }
 
         bool validPassword = await userManager.CheckPasswordAsync(user, password);
         if (!validPassword)
         {
+            await logger.LogWarningAsync("A user tried to login with a wrong password");
             return new AuthResult(false);
         }
 
         string token = GenerateToken(user);
+        await logger.LogInfoAsync($"A user with username '{username}' has been logged in and a token has been create");
         return new AuthResult(true, Response: new AuthResponse(user.Id, user.UserName ?? username, token));
     }
 

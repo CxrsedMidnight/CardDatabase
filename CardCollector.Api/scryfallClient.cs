@@ -6,10 +6,12 @@ using System.Net.Http.Json;
 public class ScryfallClient : IScryfallService
 {
     private readonly HttpClient _httpClient;
+    private readonly IFileLogger _logger;
 
-    public ScryfallClient(HttpClient httpClient)
+    public ScryfallClient(HttpClient httpClient, IFileLogger logger)
     {
         _httpClient = httpClient;
+        _logger = logger;
     }
 
     // Search possible card names
@@ -71,7 +73,8 @@ public class ScryfallClient : IScryfallService
         }
         catch (HttpRequestException ex) when (ex.StatusCode == HttpStatusCode.NotFound)
         {
-            // Scryfall returns 404 when nothing matches: return what we have (empty)
+            await _logger.LogErrorAsync("Scryfall could not find any results", ex);
+            throw;
         }
 
         return allCards;
